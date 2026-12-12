@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root {
+  --pine-deep: #061812;
+  --pine-mid: #0b261d;
+  --pine-card: rgba(12, 38, 29, 0.82);
+  --pine-card-strong: rgba(8, 28, 21, 0.95);
+  --santa-crimson: #c81e2b;
+  --santa-crimson-hover: #e02433;
+  --santa-crimson-shadow: #7f111a;
+  --antique-gold: #e5b85b;
+  --antique-gold-bright: #f6d78e;
+  --cream-candle: #fdf6e7;
+  --cream-muted: #d9ccb4;
+  --frost-white: #f8fafc;
+  --pine-ink: #0a241b;
+}
+
+@theme inline {
+  --color-background: var(--pine-deep);
+  --color-foreground: var(--cream-candle);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--pine-deep);
+}
+
+body {
+  background-color: var(--pine-deep);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(200, 30, 43, 0.19), transparent),
+    radial-gradient(ellipse 65% 45% at 85% 15%, rgba(229, 184, 91, 0.12), transparent),
+    radial-gradient(ellipse 80% 60% at 15% 85%, rgba(16, 78, 56, 0.35), transparent),
+    linear-gradient(180deg, #061812 0%, #0b261d 55%, #061812 100%);
+  background-attachment: fixed;
+  color: var(--cream-candle);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Cozy Pine Card Surfaces */
+.pine-card {
+  background: var(--pine-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 184, 91, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 215, 142, 0.14),
+    0 20px 44px -18px rgba(0, 0, 0, 0.72);
+}
+
+.pine-card-strong {
+  background: var(--pine-card-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(229, 184, 91, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 215, 142, 0.2),
+    0 26px 56px -16px rgba(0, 0, 0, 0.85);
+}
+
+/* Warm Candlelight Parchment Card */
+.parchment-card {
+  background:
+    radial-gradient(circle at top right, rgba(229, 184, 91, 0.18), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(200, 30, 43, 0.08), transparent 55%),
+    #fdf6e7;
+  color: #0a241b;
+  border: 2px solid #e5b85b;
+  box-shadow:
+    inset 0 0 0 4px rgba(200, 30, 43, 0.12),
+    0 24px 50px -15px rgba(0, 0, 0, 0.72);
+}
+
+/* Velvet Santa Crimson Button */
+.santa-btn {
+  background: linear-gradient(180deg, #dc2635 0%, #c81e2b 58%, #ab1622 100%);
+  border: 1px solid rgba(246, 215, 142, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 0 #7f111a,
+    0 12px 24px -6px rgba(127, 17, 26, 0.65);
+  transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.14s ease;
+}
+
+.santa-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e82c3b 0%, #e02433 58%, #b91926 100%);
+  filter: brightness(1.04);
+}
+
+.santa-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 3px 0 #7f111a,
+    0 6px 14px -4px rgba(127, 17, 26, 0.6);
+}
+
+/* Wax Seal Badge */
+.wax-seal {
+  background: radial-gradient(circle at 32% 30%, #e02433 0%, #c81e2b 56%, #7f111a 100%);
+  border: 2px solid rgba(246, 215, 142, 0.6);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.24),
+    inset 0 -3px 6px rgba(60, 5, 10, 0.55),
+    0 8px 18px -4px rgba(127, 17, 26, 0.7);
+}
+
+/* Candy-Cane Progress Bar */
+@keyframes candy-glide {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+.candy-cane-fill {
+  background-color: #c81e2b;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c81e2b 0px,
+    #c81e2b 7px,
+    #fdf6e7 7px,
+    #fdf6e7 14px
+  );
+  background-size: 28px 28px;
+  animation: candy-glide 2.2s linear infinite;
+}
+
+/* Gold-stitched border */
+.gold-stitched {
+  border: 1.5px dashed rgba(229, 184, 91, 0.42);
+}
+
+/* Subtle Shimmer Sweep */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.santa-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(246, 215, 142, 0.24),
+    transparent
+  );
+  animation: shimmer-sweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Ambient Snowfall */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 16px), 48vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 16px) * -0.5), 106vh, 0);
+  }
+}
+
+.snowflake-dot {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Fairy Light Twinkle */
+@keyframes bulb-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.fairy-bulb {
+  animation: bulb-twinkle 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-dot,
+  .fairy-bulb,
+  .candy-cane-fill,
+  .santa-shimmer::after {
+    animation: none !important;
+  }
+}
